@@ -28,6 +28,16 @@ class DynamicArray {
         }
         System.out.println();
     }
+    public void InsertAtPos(int pos,int val){
+        if (size == capacity) {
+            expandArray();
+        }
+        for(int i=size-1;i>=pos;i--){
+            arr[i+1]=arr[i];
+        }
+        size++;
+        arr[pos]=val;
+    }
     
 }
 
@@ -39,6 +49,7 @@ public class List {
     while (true) {
         System.out.println("Enter 1 for add");
         System.out.println("Enter 2 for display");
+        System.out.println("Enter 3 for Insert at Position");
         int Choice = scan.nextInt();
         switch (Choice) {
             case 1:
@@ -48,6 +59,13 @@ public class List {
                 break;
             case 2:
                 list.display();
+                break;
+            case 3:
+                System.out.println("Enter a postion");
+                pos= scan.nextInt();
+                System.out.println("Enter a Data : ");
+                val= scan.nextInt();
+                list.InsertAtPos(pos, val);
                 break;
             default:
                 System.out.println("Wrong Choice");
